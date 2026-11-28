@@ -5,6 +5,8 @@
  * Every failure resolves to an empty result — metadata must never break a page.
  */
 import { firebaseConfig } from "./firebase";
+import { migratedMovieRows } from "./database.functions";
+import { firestoreFields } from "./database-rules";
 
 const BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
 
@@ -78,6 +80,9 @@ let lastGoodTitles: LuoPublicTitle[] = [];
 
 /** All published Luo/Luganda titles (paged through the REST cursor). */
 export async function restListTitles(): Promise<LuoPublicTitle[]> {
+  const migrated = await migratedMovieRows("media");
+  if (migrated) return migrated.map((row) => mapDoc({ name: String(row["id"]), fields: firestoreFields(row) }))
+    .filter((entry) => entry.published).map((entry) => entry.item);
   const out: LuoPublicTitle[] = [];
   let pageToken = "";
   let ok = false;
@@ -109,6 +114,11 @@ export async function restListTitles(): Promise<LuoPublicTitle[]> {
 
 /** A single title, for link-preview metadata. */
 export async function restGetTitle(id: string): Promise<LuoPublicTitle | null> {
+  const migrated = await migratedMovieRows("media");
+  if (migrated) {
+    const row = migrated.find((item) => item["id"] === id);
+    return row ? mapDoc({ name: id, fields: firestoreFields(row) }).item : null;
+  }
   try {
     const res = await fetch(`${BASE}/media/${encodeURIComponent(id)}?key=${firebaseConfig.apiKey}`);
     if (!res.ok) return null;
@@ -139,6 +149,11 @@ export async function restListEpisodes(titleId: string): Promise<LuoRestEpisode[
     return rows.map((r) => r.document?.fields).filter(Boolean) as Record<string, RestValue>[];
   };
   try {
+    const migrated = await migratedMovieRows("episodes");
+    if (migrated) return migrated.filter((row) => row["title_id"] === titleId || row["media_id"] === titleId)
+      .map((row) => ({ season: Number(row["season"]) || 1, episode: Number(row["episode"] ?? row["episode_number"]) || 1,
+        title: str(row["name"]) ?? str(row["title"]), url: imageUrl(row["video_url"]) ?? imageUrl(row["url"]) ?? "" }))
+      .filter((row) => !!row.url).sort((a, b) => a.season - b.season || a.episode - b.episode);
     let docs = await queryField("title_id");
     if (!docs.length) docs = await queryField("media_id");
     return docs

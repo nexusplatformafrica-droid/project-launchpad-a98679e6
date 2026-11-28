@@ -5,6 +5,8 @@
 const BASE =
   "https://firestore.googleapis.com/v1/projects/luo-film-2026/databases/(default)/documents";
 const KEY = "AIzaSyBTSFk7GSITIHQ9WxSdi1BoVvcr4FXuZe0";
+import { isMovieCollection } from "./database-config";
+import { migratedMovieRows } from "./database.functions";
 
 type FsValue = {
   stringValue?: string; integerValue?: string; doubleValue?: number; booleanValue?: boolean;
@@ -38,6 +40,10 @@ const cache = new Map<string, { at: number; rows: Record<string, unknown>[] }>()
 
 /** Every document in a collection (cached 5 minutes to protect the daily quota). */
 export async function listCollection(name: string, maxPages = 20): Promise<Record<string, unknown>[]> {
+  if (isMovieCollection(name)) {
+    const migrated = await migratedMovieRows(name);
+    if (migrated) return migrated;
+  }
   const hit = cache.get(name);
   if (hit && Date.now() - hit.at < 5 * 60_000) return hit.rows;
   const rows: Record<string, unknown>[] = [];

@@ -17,7 +17,9 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import { getDb } from "./firebase";
+import { getDb, getFbAuth } from "./firebase";
+import { isMovieCollection } from "./database-config";
+import { readMovieDatabase, writeMovieDatabase } from "./database.functions";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // `any` on purpose: Firestore documents are dynamic and screens read them freely.
@@ -42,6 +44,11 @@ async function readAll(table: string): Promise<Row[]> {
  * requires a composite index; remaining filters and sorting run in memory.
  */
 async function readMatching(table: string, filters: Filter[]): Promise<Row[]> {
+  if (isMovieCollection(table)) {
+    const token = await getFbAuth().currentUser?.getIdToken();
+    const result = await readMovieDatabase({ data: { collection: table, ...(token ? { token } : {}) } });
+    if (result.enabled) return applyFilters(result.rows, filters);
+  }
   const idFilter = filters.find((f) => f.op === "eq" && f.col === "id" && f.value != null && String(f.value).trim());
   if (idFilter) {
     const snap = await getDoc(doc(getDb(), table, String(idFilter.value)));
@@ -158,6 +165,18 @@ class WriteQuery implements PromiseLike<Result<Row[]>> {
 
   private async run(): Promise<Result<Row[]>> {
     try {
+      if (isMovieCollection(this.table)) {
+        const token = await getFbAuth().currentUser?.getIdToken();
+        const result = await readMovieDatabase({ data: { collection: this.table, ...(token ? { token } : {}) } });
+        if (result.enabled) {
+          if (!token) throw new Error("Please sign in to edit movies.");
+          const rows = applyFilters(result.rows, this.filters).map((row) => ({ ...row, ...this.patch, updated_at: nowIso() }));
+          for (let offset = 0; offset < rows.length; offset += 400) {
+            await writeMovieDatabase({ data: { collection: this.table, token, operation: this.kind === "delete" ? "delete" : "save", rows: rows.slice(offset, offset + 400) } });
+          }
+          return { data: rows, error: null };
+        }
+      }
       const db = getDb();
       if (this.kind === "update" && this.filters.length === 1 && this.filters[0]?.op === "eq" && this.filters[0].col === "id" && this.filters[0].value != null) {
         const id = String(this.filters[0].value);
@@ -196,6 +215,18 @@ class InsertQuery implements PromiseLike<Result<Row[]>> {
 
   private async run(): Promise<Result<Row[]>> {
     try {
+      if (isMovieCollection(this.table)) {
+        const token = await getFbAuth().currentUser?.getIdToken();
+        const saved = this.rows.map((row) => ({ ...row, id: String(row.id ?? uuid()), created_at: row.created_at ?? nowIso() }));
+        const status = await readMovieDatabase({ data: { collection: this.table, ...(token ? { token } : {}) } });
+        if (status.enabled) {
+          if (!token) throw new Error("Please sign in to upload movies.");
+          for (let offset = 0; offset < saved.length; offset += 400) {
+            await writeMovieDatabase({ data: { collection: this.table, token, operation: "save", rows: saved.slice(offset, offset + 400) } });
+          }
+          return { data: saved, error: null };
+        }
+      }
       const db = getDb();
       const saved: Row[] = [];
       for (const row of this.rows) {
@@ -265,6 +296,10 @@ export const fdb = {
  */
 export function watchTable(table: string, onChange: () => void) {
   if (typeof window === "undefined") return () => {};
+  if (isMovieCollection(table)) {
+    const timer = window.setInterval(onChange, 30000);
+    return () => window.clearInterval(timer);
+  }
   try {
     return onSnapshot(
       collection(getDb(), table),
@@ -280,6 +315,17 @@ export function watchTable(table: string, onChange: () => void) {
 
 /** Deletes every document in a collection, 400 at a time. Returns the count. */
 export async function purgeTable(table: string) {
+  if (isMovieCollection(table)) {
+    const token = await getFbAuth().currentUser?.getIdToken();
+    const result = await readMovieDatabase({ data: { collection: table, ...(token ? { token } : {}) } });
+    if (result.enabled) {
+      if (!token) throw new Error("Please sign in to delete movies.");
+      for (let offset = 0; offset < result.rows.length; offset += 400) {
+        await writeMovieDatabase({ data: { collection: table, token, operation: "delete", rows: result.rows.slice(offset, offset + 400) } });
+      }
+      return result.rows.length;
+    }
+  }
   const db = getDb();
   let removed = 0;
   for (;;) {
