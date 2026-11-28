@@ -38,6 +38,33 @@ export type Database = {
         }
         Relationships: []
       }
+      desktop_account_snapshots: {
+        Row: {
+          checked_at: string
+          created_at: string
+          roles: Json | null
+          subscriptions: Json | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          checked_at?: string
+          created_at?: string
+          roles?: Json | null
+          subscriptions?: Json | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          checked_at?: string
+          created_at?: string
+          roles?: Json | null
+          subscriptions?: Json | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       firebase_subscriptions: {
         Row: {
           created_at: string

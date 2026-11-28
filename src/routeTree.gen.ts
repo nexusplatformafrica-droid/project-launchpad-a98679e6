@@ -53,6 +53,7 @@ import { Route as TesoIdRouteImport } from './routes/teso.$id'
 import { Route as WatchIdRouteImport } from './routes/watch.$id'
 import { Route as ApiPublicAdminUploadRouteImport } from './routes/api/public/admin-upload'
 import { Route as ApiPublicAppLatestRouteImport } from './routes/api/public/app-latest'
+import { Route as ApiPublicDesktopAccountStateRouteImport } from './routes/api/public/desktop-account-state'
 import { Route as ApiPublicMovieRouteImport } from './routes/api/public/movie'
 import { Route as ApiPublicSongRouteImport } from './routes/api/public/song'
 import { Route as ApiPublicStreamRouteImport } from './routes/api/public/stream'
@@ -284,6 +285,12 @@ const ApiPublicAppLatestRoute = ApiPublicAppLatestRouteImport.update({
   path: '/api/public/app-latest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicDesktopAccountStateRoute =
+  ApiPublicDesktopAccountStateRouteImport.update({
+    id: '/api/public/desktop-account-state',
+    path: '/api/public/desktop-account-state',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMovieRoute = ApiPublicMovieRouteImport.update({
   id: '/api/public/movie',
   path: '/api/public/movie',
@@ -375,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/teso/': typeof TesoIndexRoute
   '/api/public/admin-upload': typeof ApiPublicAdminUploadRoute
   '/api/public/app-latest': typeof ApiPublicAppLatestRoute
+  '/api/public/desktop-account-state': typeof ApiPublicDesktopAccountStateRoute
   '/api/public/movie': typeof ApiPublicMovieRoute
   '/api/public/song': typeof ApiPublicSongRoute
   '/api/public/stream': typeof ApiPublicStreamRoute
@@ -429,6 +437,7 @@ export interface FileRoutesByTo {
   '/teso': typeof TesoIndexRoute
   '/api/public/admin-upload': typeof ApiPublicAdminUploadRoute
   '/api/public/app-latest': typeof ApiPublicAppLatestRoute
+  '/api/public/desktop-account-state': typeof ApiPublicDesktopAccountStateRoute
   '/api/public/movie': typeof ApiPublicMovieRoute
   '/api/public/song': typeof ApiPublicSongRoute
   '/api/public/stream': typeof ApiPublicStreamRoute
@@ -485,6 +494,7 @@ export interface FileRoutesById {
   '/teso/': typeof TesoIndexRoute
   '/api/public/admin-upload': typeof ApiPublicAdminUploadRoute
   '/api/public/app-latest': typeof ApiPublicAppLatestRoute
+  '/api/public/desktop-account-state': typeof ApiPublicDesktopAccountStateRoute
   '/api/public/movie': typeof ApiPublicMovieRoute
   '/api/public/song': typeof ApiPublicSongRoute
   '/api/public/stream': typeof ApiPublicStreamRoute
@@ -542,6 +552,7 @@ export interface FileRouteTypes {
     | '/teso/'
     | '/api/public/admin-upload'
     | '/api/public/app-latest'
+    | '/api/public/desktop-account-state'
     | '/api/public/movie'
     | '/api/public/song'
     | '/api/public/stream'
@@ -596,6 +607,7 @@ export interface FileRouteTypes {
     | '/teso'
     | '/api/public/admin-upload'
     | '/api/public/app-latest'
+    | '/api/public/desktop-account-state'
     | '/api/public/movie'
     | '/api/public/song'
     | '/api/public/stream'
@@ -651,6 +663,7 @@ export interface FileRouteTypes {
     | '/teso/'
     | '/api/public/admin-upload'
     | '/api/public/app-latest'
+    | '/api/public/desktop-account-state'
     | '/api/public/movie'
     | '/api/public/song'
     | '/api/public/stream'
@@ -705,6 +718,7 @@ export interface RootRouteChildren {
   TesoIndexRoute: typeof TesoIndexRoute
   ApiPublicAdminUploadRoute: typeof ApiPublicAdminUploadRoute
   ApiPublicAppLatestRoute: typeof ApiPublicAppLatestRoute
+  ApiPublicDesktopAccountStateRoute: typeof ApiPublicDesktopAccountStateRoute
   ApiPublicMovieRoute: typeof ApiPublicMovieRoute
   ApiPublicSongRoute: typeof ApiPublicSongRoute
   ApiPublicStreamRoute: typeof ApiPublicStreamRoute
@@ -1026,6 +1040,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAppLatestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/desktop-account-state': {
+      id: '/api/public/desktop-account-state'
+      path: '/api/public/desktop-account-state'
+      fullPath: '/api/public/desktop-account-state'
+      preLoaderRoute: typeof ApiPublicDesktopAccountStateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/movie': {
       id: '/api/public/movie'
       path: '/api/public/movie'
@@ -1147,6 +1168,7 @@ const rootRouteChildren: RootRouteChildren = {
   TesoIndexRoute: TesoIndexRoute,
   ApiPublicAdminUploadRoute: ApiPublicAdminUploadRoute,
   ApiPublicAppLatestRoute: ApiPublicAppLatestRoute,
+  ApiPublicDesktopAccountStateRoute: ApiPublicDesktopAccountStateRoute,
   ApiPublicMovieRoute: ApiPublicMovieRoute,
   ApiPublicSongRoute: ApiPublicSongRoute,
   ApiPublicStreamRoute: ApiPublicStreamRoute,

@@ -46,10 +46,13 @@ export async function verifyDatabaseStaff(request: Request) {
   const { verifyUploader } = await import("./r2-upload.server");
   const who = await verifyUploader(request);
   if (!who) throw new Error("Please sign in again.");
+  let assignedRole = "";
   if (await databaseReady("user_roles")) {
     const { data, error } = await databaseClient(true).from("firebase_user_roles").select("data").eq("user_id", who.uid).limit(50);
     if (error) throw new Error("Could not verify assigned access.");
-    if (!(data ?? []).some((row) => ["admin", "staff", "editor"].includes(String(row.data?.role)))) throw new Error("Only assigned staff can edit movies.");
+    const roles = (data ?? []).map((row) => String(row.data?.role ?? "").trim().toLowerCase());
+    assignedRole = ["admin", "staff", "editor"].find((role) => roles.includes(role)) ?? "";
+    if (!assignedRole) throw new Error("Only assigned staff can edit movies.");
   } else {
     const token = request.headers.get("authorization");
     const res = await fetch("https://firestore.googleapis.com/v1/projects/luo-film-2026/databases/(default)/documents:runQuery?key=AIzaSyBTSFk7GSITIHQ9WxSdi1BoVvcr4FXuZe0", {
@@ -58,7 +61,10 @@ export async function verifyDatabaseStaff(request: Request) {
     });
     if (!res.ok) throw new Error("Assigned access is temporarily unavailable.");
     const rows = await res.json() as { document?: { fields?: { role?: { stringValue?: string } } } }[];
-    if (!Array.isArray(rows) || !rows.some((row) => ["admin", "staff", "editor"].includes(row.document?.fields?.role?.stringValue ?? ""))) throw new Error("Only assigned staff can edit movies.");
+    if (!Array.isArray(rows)) throw new Error("Could not verify assigned access.");
+    const roles = rows.map((row) => (row.document?.fields?.role?.stringValue ?? "").trim().toLowerCase());
+    assignedRole = ["admin", "staff", "editor"].find((role) => roles.includes(role)) ?? "";
+    if (!assignedRole) throw new Error("Only assigned staff can edit movies.");
   }
-  return who;
+  return { ...who, assignedRole };
 }

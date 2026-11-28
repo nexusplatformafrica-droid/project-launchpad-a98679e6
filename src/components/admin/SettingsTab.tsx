@@ -16,6 +16,7 @@ import {
 } from "@/lib/admin";
 import { Panel, goldBtn, softField } from "./ui";
 import { ACTIVE_SITE_KEY, cleanSiteUrl } from "@/lib/active-site";
+import { DatabaseMigrationPanel } from "./DatabaseMigrationPanel";
 
 /** Website address the phone app opens; filled automatically from the admin's domain. */
 function ActiveSitePanel() {
@@ -104,6 +105,7 @@ export function SettingsTab() {
 
   return (
     <div className="space-y-3">
+      <DatabaseMigrationPanel />
       <ActiveSitePanel />
       <MovieRelayPanel />
       <ApiTokenPanel />

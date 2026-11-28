@@ -1,5 +1,5 @@
 // Movie max desktop: standalone app UI (renderer/) with its own frameless window.
-// Data comes from the active MovieMax domain (Firebase), cached for offline start.
+// Data comes from the active MovieMax domain, cached for offline start. Firebase still owns login.
 const { app, BrowserWindow, ipcMain, net, shell } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -95,13 +95,13 @@ ipcMain.handle("api", async (_e, p) => {
       if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) continue;
       const body = await res.json();
       if (base !== s) { site = base; fs.writeFileSync(file("site.json"), JSON.stringify({ site })); }
-      if (p.startsWith("uploads/") && !body.items?.length) {
+      if (p.startsWith("uploads/") && !body.items?.length && body.database !== "supabase") {
         const direct = await directUploads(p.slice(8).split("?")[0]);
         if (direct.length) { const out = { items: direct }; fs.writeFileSync(file(key), JSON.stringify(out)); return out; }
         const c = readJson(key, null);
         return c?.items?.length ? { ...c, offline: true } : { items: [], quota: true };
       }
-      if (p.startsWith("title/up-") && body.error) {
+      if (p.startsWith("title/up-") && body.error && body.database !== "supabase") {
         const direct = await directUploadTitle(p.slice(9).split("?")[0]);
         if (direct) { fs.writeFileSync(file(key), JSON.stringify(direct)); return direct; }
       }
@@ -161,18 +161,27 @@ async function account() {
     if (t.refresh_token && t.refresh_token !== acc.refreshToken) fs.writeFileSync(file("account.json"), JSON.stringify({ ...acc, uid, refreshToken: t.refresh_token }));
     idToken = { uid, token: t.id_token, at: Date.now() };
     const verifiedOwnerAdmin = isVerifiedOwnerAdmin(t.id_token);
-    const [subsResult, rolesResult] = await Promise.all([
+    let databaseState = null;
+    try {
+      const base = await activeSite();
+      const response = await net.fetch(`${base}/api/public/desktop-account-state`, {
+        headers: { authorization: `Bearer ${t.id_token}` }, signal: timeout(15000),
+      });
+      const body = response.ok ? await response.json() : null;
+      if (body && typeof body.subsResult?.ok === "boolean" && Array.isArray(body.subsResult.docs) && typeof body.rolesResult?.ok === "boolean" && Array.isArray(body.rolesResult.docs)) databaseState = body;
+    } catch {}
+    const [subsResult, rolesResult] = databaseState ? [databaseState.subsResult, databaseState.rolesResult] : await Promise.all([
       fsQuery(t.id_token, "luo_subscriptions", "user_id", uid),
       verifiedOwnerAdmin ? Promise.resolve({ ok: true, docs: [], nowMs: 0 }) : fsQuery(t.id_token, "user_roles", "user_id", uid),
     ]);
     // Also support user_roles docs keyed directly by uid when the query returned no rows.
-    if (!verifiedOwnerAdmin && rolesResult.ok && !rolesResult.docs.length) {
+    if (!databaseState && !verifiedOwnerAdmin && rolesResult.ok && !rolesResult.docs.length) {
       try {
         const direct = await net.fetch(`${FS}/user_roles/${encodeURIComponent(uid)}?key=${FB_KEY}`, { headers: { authorization: `Bearer ${t.id_token}` }, signal: timeout(6000) });
         if (direct.ok) { const doc = await direct.json(); if (doc?.fields) rolesResult.docs.push(doc); }
       } catch {}
     }
-    const checkNow = subsResult.nowMs || rolesResult.nowMs || nowMs;
+    const checkNow = databaseState?.nowMs || subsResult.nowMs || rolesResult.nowMs || nowMs;
     const { out, shouldPersist } = mergeAccountState({ user, subsResult, rolesResult, verifiedOwnerAdmin, cached, nowMs: checkNow });
     if (shouldPersist) fs.writeFileSync(file("sub.json"), JSON.stringify(out));
     return out;

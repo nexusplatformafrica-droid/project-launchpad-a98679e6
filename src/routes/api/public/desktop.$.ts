@@ -36,9 +36,11 @@ export const Route = createFileRoute("/api/public/desktop/$")({
         }
         case "uploads": {
           const lang = id === "teso" ? "teso" : id === "luo" ? "luo" : "luganda";
-          if (!uploadsCache || Date.now() - uploadsCache.at > 600_000) {
+          const { databaseReady } = await import("@/lib/database.server");
+          const migrated = await databaseReady("media");
+          if (migrated || !uploadsCache || Date.now() - uploadsCache.at > 600_000) {
             const rows = await restListTitles();
-            if (rows.length) uploadsCache = { at: Date.now(), rows };
+            if (migrated || rows.length) uploadsCache = { at: Date.now(), rows };
           }
           const items = (uploadsCache?.rows ?? []).filter((t) => t.language === lang)
             .sort((a, b) => (Date.parse(b.updatedAt ?? "") || 0) - (Date.parse(a.updatedAt ?? "") || 0)).slice(0, 80)
@@ -46,10 +48,11 @@ export const Route = createFileRoute("/api/public/desktop/$")({
           const cache = edgeCache();
           const cacheKey = new Request(`https://luofilm.site/__desktop_cache/uploads/${lang}`);
           if (items.length) {
-            const res = json({ items }, 300);
+            const res = json({ items, database: migrated ? "supabase" : "firebase" }, 300);
             if (cache) await cache.put(cacheKey, Response.json({ items }, { headers: { ...cors, "cache-control": "public, max-age=86400" } })).catch(() => {});
             return res;
           }
+          if (migrated) return json({ items: [], database: "supabase" }, 60);
           if (cache) {
             const hit = await cache.match(cacheKey).catch(() => null);
             if (hit) {
@@ -93,9 +96,11 @@ export const Route = createFileRoute("/api/public/desktop/$")({
           if (id.startsWith("up-")) {
             const rawId = id.slice(3);
             if (!rawId) return json({ error: "Invalid id" });
-            const cached = uploadsCache?.rows.find((t) => t.id === rawId) ?? null;
+            const { databaseReady } = await import("@/lib/database.server");
+            const migrated = await databaseReady("media");
+            const cached = migrated ? null : uploadsCache?.rows.find((t) => t.id === rawId) ?? null;
             const t = cached ?? await restGetTitle(rawId);
-            if (!t) return json({ error: "Not found" });
+            if (!t) return json({ error: "Not found", database: migrated ? "supabase" : "firebase" });
             const episodes = t.kind === "series" || !t.videoUrl ? await restListEpisodes(rawId) : [];
             return json({ id, title: t.title, description: t.description, poster: t.poster, backdrop: t.poster, year: t.year, genre: t.genre ?? "", vj: t.vj, seasons: [], luganda: { url: t.videoUrl ?? null, episodes } }, 300);
           }

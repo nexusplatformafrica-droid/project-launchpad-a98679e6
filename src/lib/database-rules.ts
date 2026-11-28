@@ -1,3 +1,4 @@
+export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 export type StoredRecord = { id: string; data: Record<string, unknown>; deleted?: boolean };
 
 /** Keep original document IDs and every nested field, including media URLs. */

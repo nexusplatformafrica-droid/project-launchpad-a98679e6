@@ -1,4 +1,6 @@
 # src/lib rules
+- Movie database cutover requires verified complete movie and episode copies; preserve original IDs/JSON, and keep Firebase Auth. Database defaults live in database-config.ts; service credentials stay server-only. Why: incomplete migration must not hide movies or replace login.
+- Desktop subscription/role snapshots are written only from Firebase responses verified server-side, scoped to the verified UID. Why: a public account endpoint must never accept caller-supplied paid access or roles.
 - External Latest picks use existing app_settings with namespaced source/kind keys; uploaded Latest stays separate. Why: curation must not overwrite provider catalogs.
 - External music: UgMuziki songs (`ug-music*.ts`, `/api/public/song`), Audius (`open-music*.ts`), YouTube videos of `ug-artists.ts` channels (`yt-music*.ts`, embed only; `/music-artist/$slug`); never record listens/earnings or link local artist pages. Why: only uploaders are paid.
 - Artist music, earnings, hero slides and TV channels live in Firestore (`artists`, `music_tracks`, `music_listens` keyed track_user for uniqueness, `artist_withdrawals`, `music_hero_slides`, `tv_channels`) via `src/lib/music.ts`; pure payout/limit/hero rules stay in `music-rules.ts` with tests. Why: one place to change rates and limits.
