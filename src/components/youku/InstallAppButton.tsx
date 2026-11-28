@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { getFbAuth } from "@/lib/firebase";
 import { buildOpenInAppUrl, isAndroidBrowser, isNativeApp } from "@/lib/native-app";
+import { DESKTOP_RELEASE } from "@/lib/desktop-release";
 
 /**
  * Android phones: open this same page in the Movie max app (signed in as the same
@@ -58,8 +59,8 @@ type InstallPrompt = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-// Public R2 file: Lovable asset URLs do not exist on independent deployments.
-export const desktopSetup = { url: "https://pub-12f7d967af73467f908bdcc926df41e7.r2.dev/media/admin/4fd8e34b-67e1-48ae-9ae7-5f4c56c7a526-MovieMax-Setup.exe" };
+// Same-origin attachment streams the public R2 mirror with the real filename.
+export const desktopSetup = DESKTOP_RELEASE;
 
 /** Device type comes from the browser itself, never the window width, so a resized desktop browser still gets the desktop setup. */
 export function desktopMode(): "windows" | "electron" | null {
@@ -122,7 +123,7 @@ export function InstallAppButton() {
     return (
       <span className="shrink-0 rounded-full bg-app-install" title="Install the Movie max desktop app for Windows">
         <Button asChild size="sm" variant="secondary" className="h-9 w-auto gap-1 px-2 rounded-full bg-app-install font-bold uppercase tracking-normal text-app-install-foreground hover:bg-app-install/90 sm:h-8 sm:px-3.5 sm:text-[12px] [&_svg]:size-5 sm:[&_svg]:size-3.5">
-          <a href={desktopSetup.url} download="MovieMax-Setup.exe" aria-label="Install the Movie max desktop app">
+          <a href={desktopSetup.url} download={desktopSetup.filename} aria-label="Install the Movie max desktop app">
             <Download aria-hidden="true" strokeWidth={2} />
             <span className="inline">Install</span>
           </a>

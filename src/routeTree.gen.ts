@@ -54,6 +54,7 @@ import { Route as WatchIdRouteImport } from './routes/watch.$id'
 import { Route as ApiPublicAdminUploadRouteImport } from './routes/api/public/admin-upload'
 import { Route as ApiPublicAppLatestRouteImport } from './routes/api/public/app-latest'
 import { Route as ApiPublicDesktopAccountStateRouteImport } from './routes/api/public/desktop-account-state'
+import { Route as ApiPublicDesktopInstallerRouteImport } from './routes/api/public/desktop-installer'
 import { Route as ApiPublicMovieRouteImport } from './routes/api/public/movie'
 import { Route as ApiPublicSongRouteImport } from './routes/api/public/song'
 import { Route as ApiPublicStreamRouteImport } from './routes/api/public/stream'
@@ -291,6 +292,12 @@ const ApiPublicDesktopAccountStateRoute =
     path: '/api/public/desktop-account-state',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicDesktopInstallerRoute =
+  ApiPublicDesktopInstallerRouteImport.update({
+    id: '/api/public/desktop-installer',
+    path: '/api/public/desktop-installer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMovieRoute = ApiPublicMovieRouteImport.update({
   id: '/api/public/movie',
   path: '/api/public/movie',
@@ -383,6 +390,7 @@ export interface FileRoutesByFullPath {
   '/api/public/admin-upload': typeof ApiPublicAdminUploadRoute
   '/api/public/app-latest': typeof ApiPublicAppLatestRoute
   '/api/public/desktop-account-state': typeof ApiPublicDesktopAccountStateRoute
+  '/api/public/desktop-installer': typeof ApiPublicDesktopInstallerRoute
   '/api/public/movie': typeof ApiPublicMovieRoute
   '/api/public/song': typeof ApiPublicSongRoute
   '/api/public/stream': typeof ApiPublicStreamRoute
@@ -438,6 +446,7 @@ export interface FileRoutesByTo {
   '/api/public/admin-upload': typeof ApiPublicAdminUploadRoute
   '/api/public/app-latest': typeof ApiPublicAppLatestRoute
   '/api/public/desktop-account-state': typeof ApiPublicDesktopAccountStateRoute
+  '/api/public/desktop-installer': typeof ApiPublicDesktopInstallerRoute
   '/api/public/movie': typeof ApiPublicMovieRoute
   '/api/public/song': typeof ApiPublicSongRoute
   '/api/public/stream': typeof ApiPublicStreamRoute
@@ -495,6 +504,7 @@ export interface FileRoutesById {
   '/api/public/admin-upload': typeof ApiPublicAdminUploadRoute
   '/api/public/app-latest': typeof ApiPublicAppLatestRoute
   '/api/public/desktop-account-state': typeof ApiPublicDesktopAccountStateRoute
+  '/api/public/desktop-installer': typeof ApiPublicDesktopInstallerRoute
   '/api/public/movie': typeof ApiPublicMovieRoute
   '/api/public/song': typeof ApiPublicSongRoute
   '/api/public/stream': typeof ApiPublicStreamRoute
@@ -553,6 +563,7 @@ export interface FileRouteTypes {
     | '/api/public/admin-upload'
     | '/api/public/app-latest'
     | '/api/public/desktop-account-state'
+    | '/api/public/desktop-installer'
     | '/api/public/movie'
     | '/api/public/song'
     | '/api/public/stream'
@@ -608,6 +619,7 @@ export interface FileRouteTypes {
     | '/api/public/admin-upload'
     | '/api/public/app-latest'
     | '/api/public/desktop-account-state'
+    | '/api/public/desktop-installer'
     | '/api/public/movie'
     | '/api/public/song'
     | '/api/public/stream'
@@ -664,6 +676,7 @@ export interface FileRouteTypes {
     | '/api/public/admin-upload'
     | '/api/public/app-latest'
     | '/api/public/desktop-account-state'
+    | '/api/public/desktop-installer'
     | '/api/public/movie'
     | '/api/public/song'
     | '/api/public/stream'
@@ -719,6 +732,7 @@ export interface RootRouteChildren {
   ApiPublicAdminUploadRoute: typeof ApiPublicAdminUploadRoute
   ApiPublicAppLatestRoute: typeof ApiPublicAppLatestRoute
   ApiPublicDesktopAccountStateRoute: typeof ApiPublicDesktopAccountStateRoute
+  ApiPublicDesktopInstallerRoute: typeof ApiPublicDesktopInstallerRoute
   ApiPublicMovieRoute: typeof ApiPublicMovieRoute
   ApiPublicSongRoute: typeof ApiPublicSongRoute
   ApiPublicStreamRoute: typeof ApiPublicStreamRoute
@@ -1047,6 +1061,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDesktopAccountStateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/desktop-installer': {
+      id: '/api/public/desktop-installer'
+      path: '/api/public/desktop-installer'
+      fullPath: '/api/public/desktop-installer'
+      preLoaderRoute: typeof ApiPublicDesktopInstallerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/movie': {
       id: '/api/public/movie'
       path: '/api/public/movie'
@@ -1169,6 +1190,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAdminUploadRoute: ApiPublicAdminUploadRoute,
   ApiPublicAppLatestRoute: ApiPublicAppLatestRoute,
   ApiPublicDesktopAccountStateRoute: ApiPublicDesktopAccountStateRoute,
+  ApiPublicDesktopInstallerRoute: ApiPublicDesktopInstallerRoute,
   ApiPublicMovieRoute: ApiPublicMovieRoute,
   ApiPublicSongRoute: ApiPublicSongRoute,
   ApiPublicStreamRoute: ApiPublicStreamRoute,

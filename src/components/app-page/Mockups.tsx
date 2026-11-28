@@ -36,7 +36,7 @@ export const ANDROID_STEPS = [
 ] as const;
 
 export const WINDOWS_STEPS = [
-  { img: win1, title: "Download & open setup", text: "Click Download for Windows, then open MovieMax-Setup.exe from your browser downloads." },
+  { img: win1, title: "Download & open setup", text: "Click Download for Windows, then open Movie max Setup.exe from your browser downloads." },
   { img: win2, title: "Pass Windows warning", text: "If Windows protected your PC appears, click More info, then click Run anyway." },
   { img: win3, title: "Welcome screen", text: "On Welcome to Movie max Setup, click Next > to continue." },
   { img: win4, title: "Choose install folder", text: "Keep the default Program Files folder and click Install." },

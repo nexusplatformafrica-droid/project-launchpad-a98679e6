@@ -24,6 +24,10 @@ Subscription payments and other Firestore collections remain on their existing p
 
 Publish the website and rebuild/reinstall the desktop app to distribute the new endpoint and desktop code. An already-installed desktop executable does not update when source changes here. Installed older versions retain their original compatibility path.
 
+The Movie max 2.6.0 Windows installer has been built and uploaded to public R2. All Windows buttons use `/api/public/desktop-installer`, streaming the mirror with `Content-Disposition` naming `Movie max Setup.exe`. A real browser download verified the full 102,823,351-byte file against the built installer. The existing `luofilm.site` website still needs the new account endpoint deployed; it returned 404 when checked. The installer is unsigned and Windows may show an unknown-publisher warning. Windows execution and a real signed-in membership flow were not verified in this Linux environment.
+
+Manual recovery checks found no data export in the uploaded source ZIP and no uploaded movies in the original site's cached desktop lists. Its 104 latest items were MovieBox and Narabox external records, not Firebase uploads; none were substituted into the uploaded-movie database. Existing movies, episodes and subscriptions remain uncopied until the source is readable or a genuine export is supplied.
+
 ## Free-plan limits
 
 Supabase's free plan avoids Firestore's per-document read quota model, but still has database size, compute, bandwidth and other limits. It is not unlimited free storage or traffic.

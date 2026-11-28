@@ -54,7 +54,7 @@ function AppPage() {
                 <a href="/downloads/MovieMax.apk" download="MovieMax.apk"><Smartphone className="size-4" />Download for Android</a>
               </Button>
               <Button asChild size="lg" variant="secondary" className="gap-2 rounded-full">
-                <a href={desktopSetup.url}><Monitor className="size-4" />Download for Windows</a>
+                <a href={desktopSetup.url} download={desktopSetup.filename}><Monitor className="size-4" />Download for Windows</a>
               </Button>
               <Button size="lg" variant="outline" disabled className="gap-2 rounded-full">
                 <Tv className="size-4" />TV · Coming soon
@@ -121,7 +121,7 @@ function AppPage() {
               Standalone desktop software built for big screens — up to 4K HD quality playback, full sidebar categories, multiple simultaneous downloads, and desktop shortcut.
             </p>
             <Button asChild size="lg" className="mt-6 gap-2 rounded-full">
-              <a href={desktopSetup.url}><Download className="size-4" />Download for Windows</a>
+              <a href={desktopSetup.url} download={desktopSetup.filename}><Download className="size-4" />Download for Windows</a>
             </Button>
           </div>
           <div className="lg:col-span-7">

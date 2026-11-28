@@ -127,7 +127,7 @@ function DownloadsPage() {
             <Download className="mx-auto size-12 text-muted-foreground" />
             <p className="mt-3 font-semibold text-foreground">Downloads live in the Movie max app</p>
             <p className="mt-1 text-sm text-muted-foreground">{onDesktop ? "Install the Windows desktop app to save movies and watch them offline." : "Install the Android app to save movies and watch them offline."}</p>
-            <a href={onDesktop ? desktopSetup.url : "/downloads/MovieMax.apk"} download={onDesktop ? "MovieMax-Setup.exe" : "MovieMax.apk"} className="app-gradient mt-5 inline-flex h-11 items-center gap-2 rounded-xl px-6 font-bold text-app-accent-foreground">
+            <a href={onDesktop ? desktopSetup.url : "/downloads/MovieMax.apk"} download={onDesktop ? desktopSetup.filename : "MovieMax.apk"} className="app-gradient mt-5 inline-flex h-11 items-center gap-2 rounded-xl px-6 font-bold text-app-accent-foreground">
               <Download className="size-5" /> Get the app
             </a>
           </div>

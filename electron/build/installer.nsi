@@ -1,14 +1,14 @@
 Unicode true
 !include "MUI2.nsh"
 Name "Movie max"
-OutFile "/tmp/desktop-release/MovieMax-Setup.exe"
+OutFile "/tmp/desktop-release/Movie max Setup.exe"
 InstallDir "$PROGRAMFILES64\Movie max"
 RequestExecutionLevel admin
-VIProductVersion "2.5.0.0"
+VIProductVersion "2.6.0.0"
 VIAddVersionKey "ProductName" "Movie max"
 VIAddVersionKey "CompanyName" "Movie max"
 VIAddVersionKey "FileDescription" "Movie max Setup"
-VIAddVersionKey "FileVersion" "2.5.0"
+VIAddVersionKey "FileVersion" "2.6.0"
 VIAddVersionKey "LegalCopyright" "Movie max"
 SetCompressor /SOLID lzma
 !define MUI_ICON "icon.ico"
