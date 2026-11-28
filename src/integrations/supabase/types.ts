@@ -14,7 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      database_migrations: {
+        Row: {
+          collection: string
+          completed: boolean
+          copied_count: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          collection: string
+          completed?: boolean
+          copied_count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          collection?: string
+          completed?: boolean
+          copied_count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      firebase_subscriptions: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      firebase_user_roles: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      uploaded_episodes: {
+        Row: {
+          created_at: string
+          data: Json
+          deleted: boolean
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          deleted?: boolean
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          deleted?: boolean
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      uploaded_movies: {
+        Row: {
+          created_at: string
+          data: Json
+          deleted: boolean
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          deleted?: boolean
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          deleted?: boolean
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
