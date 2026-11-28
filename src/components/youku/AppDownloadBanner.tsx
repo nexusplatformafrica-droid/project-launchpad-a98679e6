@@ -6,9 +6,8 @@ import crowdCutout from "@/assets/app-banner-crowd.webp";
 import { TOUR_STATE_EVENT } from "@/components/luo/DownloadTour";
 import { WHATSAPP_PROMPT_CLOSED_EVENT } from "@/components/youku/WhatsAppPrompt";
 import { isNativeApp } from "@/lib/native-app";
-import { scheduleAppBanner } from "./app-banner-timing";
+import { APP_BANNER_AUTO_EXIT_MS, APP_BANNER_START_SECONDS } from "./app-banner-timing";
 
-const AUTO_EXIT_MS = 5000;
 const EXIT_ANIM_MS = 280;
 const TOUR_KEY = "luofilm-download-tour-v3";
 
@@ -22,11 +21,11 @@ function isWebsiteOnly(): boolean {
   return true;
 }
 
-/** Home-page-only dark billboard float promoting the MOVIE MAX app (5s auto-timeout, website only). */
+/** Home-page-only dark billboard float promoting the MOVIE MAX app (15s auto-timeout, website only). */
 export function AppDownloadBanner() {
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(5);
+  const [secondsLeft, setSecondsLeft] = useState(APP_BANNER_START_SECONDS);
 
   const close = useCallback(() => {
     setLeaving(true);
@@ -49,31 +48,24 @@ export function AppDownloadBanner() {
     const showNow = () => {
       if (shownThisLoad) return;
       shownThisLoad = true;
-      setSecondsLeft(5);
+      setSecondsLeft(APP_BANNER_START_SECONDS);
       setLeaving(false);
       setOpen(true);
     };
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const scheduleShow = () => {
-      if (t !== undefined) clearTimeout(t);
-      t = scheduleAppBanner(showNow);
-    };
-    if (!tourInProgress) scheduleShow();
+    if (!tourInProgress) showNow();
     const onTourState = (event: Event) => {
       const active = (event as CustomEvent<{ active?: boolean }>).detail?.active === true;
-      if (t !== undefined) clearTimeout(t);
-      if (!active) scheduleShow();
+      if (!active) showNow();
     };
     window.addEventListener(TOUR_STATE_EVENT, onTourState);
     return () => {
-      if (t !== undefined) clearTimeout(t);
       window.removeEventListener(TOUR_STATE_EVENT, onTourState);
     };
   }, []);
 
   useEffect(() => {
     if (!open || leaving) return;
-    const exitTimer = window.setTimeout(close, AUTO_EXIT_MS);
+    const exitTimer = window.setTimeout(close, APP_BANNER_AUTO_EXIT_MS);
     const tick = window.setInterval(() => {
       setSecondsLeft((s) => (s > 1 ? s - 1 : 1));
     }, 1000);
@@ -100,7 +92,7 @@ export function AppDownloadBanner() {
           leaving ? "scale-95 opacity-0" : "animate-enter"
         }`}
       >
-        {/* Mobile top header row: brand lockup on left, 5s countdown + close on right */}
+        {/* Mobile top header row: brand lockup on left, 15s countdown + close on right */}
         <div className="relative z-30 flex items-center justify-between px-4 pt-3.5 md:hidden">
           <div className="flex items-center gap-2">
             <div className="grid size-8 shrink-0 place-items-center rounded-lg border border-app-banner-foreground/15 bg-app-banner-bar p-1">
@@ -125,7 +117,7 @@ export function AppDownloadBanner() {
           </div>
         </div>
 
-        {/* Desktop top-right 5s countdown + close button */}
+        {/* Desktop top-right 15s countdown + close button */}
         <div className="absolute top-3 right-3 z-30 hidden items-center gap-1.5 md:flex">
           <span className="rounded-full border border-app-banner-foreground/15 bg-app-banner-bar px-2 py-1 text-[11px] font-bold tabular-nums text-app-banner-muted">
             {secondsLeft}s
@@ -223,7 +215,7 @@ export function AppDownloadBanner() {
           </div>
         </div>
 
-        {/* Signature crisp bottom brand strip + 5-second auto-dismiss timer bar */}
+        {/* Signature crisp bottom brand strip + 15-second auto-dismiss timer bar */}
         <div className="relative border-t border-app-banner-foreground/10 bg-app-banner-bar px-4 py-2 text-[10.5px] font-medium text-app-banner-muted md:px-9 md:text-[11px]">
           <div className="flex items-center justify-between gap-2">
             <span className="truncate md:hidden">Android &amp; Desktop · Up to 4K HD</span>

@@ -792,7 +792,7 @@
   background-clip: text;
   color: transparent;
 }
-.app-banner-timer { animation: wa-exit-bar 5000ms linear forwards; }
+.app-banner-timer { animation: wa-exit-bar 15000ms linear forwards; }
 @media (prefers-reduced-motion: reduce) { .app-banner-timer { animation: none; } }
 
 /* Movie max Android app shell: two-row header (brand + search, category tabs). */
