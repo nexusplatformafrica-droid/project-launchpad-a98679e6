@@ -6,6 +6,7 @@ import crowdCutout from "@/assets/app-banner-crowd.webp";
 import { TOUR_STATE_EVENT } from "@/components/luo/DownloadTour";
 import { WHATSAPP_PROMPT_CLOSED_EVENT } from "@/components/youku/WhatsAppPrompt";
 import { isNativeApp } from "@/lib/native-app";
+import { scheduleAppBanner } from "./app-banner-timing";
 
 const AUTO_EXIT_MS = 5000;
 const EXIT_ANIM_MS = 280;
@@ -52,15 +53,20 @@ export function AppDownloadBanner() {
       setLeaving(false);
       setOpen(true);
     };
-    let t: number | undefined;
-    if (!tourInProgress) t = window.setTimeout(showNow, 450);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const scheduleShow = () => {
+      if (t !== undefined) clearTimeout(t);
+      t = scheduleAppBanner(showNow);
+    };
+    if (!tourInProgress) scheduleShow();
     const onTourState = (event: Event) => {
       const active = (event as CustomEvent<{ active?: boolean }>).detail?.active === true;
-      if (!active) showNow();
+      if (t !== undefined) clearTimeout(t);
+      if (!active) scheduleShow();
     };
     window.addEventListener(TOUR_STATE_EVENT, onTourState);
     return () => {
-      if (t !== undefined) window.clearTimeout(t);
+      if (t !== undefined) clearTimeout(t);
       window.removeEventListener(TOUR_STATE_EVENT, onTourState);
     };
   }, []);
