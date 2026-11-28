@@ -1,5 +1,7 @@
 # Tasks
 
+- [x] Generate cinematic artwork that fills the app download banner behind its existing portrait, preserving the 15-second timeout.
+
 - [x] Explain where to obtain a Firebase export, including any billing requirement.
 
 - [ ] Recover movie records manually (blocked: Firebase returns 429; ZIP has no data export and original-site caches contain no uploaded movies).

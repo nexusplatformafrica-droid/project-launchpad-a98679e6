@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Monitor, Smartphone, WifiOff, X } from "lucide-react";
 import movieMaxLogo from "@/assets/moviemax-logo.png";
 import crowdCutout from "@/assets/app-banner-crowd.webp";
+import cinemaBackground from "@/assets/app-banner-cinema.jpg";
 import { TOUR_STATE_EVENT } from "@/components/luo/DownloadTour";
 import { WHATSAPP_PROMPT_CLOSED_EVENT } from "@/components/youku/WhatsAppPrompt";
 import { isNativeApp } from "@/lib/native-app";
@@ -92,6 +93,14 @@ export function AppDownloadBanner() {
           leaving ? "scale-95 opacity-0" : "animate-enter"
         }`}
       >
+        <img
+          src={cinemaBackground}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none absolute inset-0 size-full object-cover object-center"
+        />
+        <div aria-hidden className="app-banner-background-shade pointer-events-none absolute inset-0" />
         {/* Mobile top header row: brand lockup on left, 15s countdown + close on right */}
         <div className="relative z-30 flex items-center justify-between px-4 pt-3.5 md:hidden">
           <div className="flex items-center gap-2">
@@ -190,18 +199,8 @@ export function AppDownloadBanner() {
             </div>
           </div>
 
-          {/* Right visual stage: sharp vector brand circle + all 7 people studio group cutout */}
+          {/* Foreground group portrait over the full-banner cinema artwork. */}
           <div className="relative order-1 flex h-[205px] items-end justify-center overflow-hidden border-b border-app-banner-foreground/10 pt-1 md:order-2 md:col-span-6 md:h-auto md:min-h-[445px] md:justify-end md:border-b-0 md:pt-0">
-            {/* Crisp solid geometric brand circle + hairline accent ring (no blur) */}
-            <div
-              aria-hidden
-              className="app-banner-circle pointer-events-none absolute left-1/2 bottom-1 size-[186px] -translate-x-1/2 rounded-full md:left-auto md:right-6 md:bottom-6 md:size-[348px] md:translate-x-0"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 -bottom-1 size-[202px] -translate-x-1/2 rounded-full border-2 border-app-banner-cyan/45 md:left-auto md:right-3.5 md:bottom-3.5 md:size-[372px] md:translate-x-0"
-            />
-
             {/* Commercial studio group portrait featuring all 7 people from the campaign references */}
             <img
               src={crowdCutout}
@@ -216,7 +215,7 @@ export function AppDownloadBanner() {
         </div>
 
         {/* Signature crisp bottom brand strip + 15-second auto-dismiss timer bar */}
-        <div className="relative border-t border-app-banner-foreground/10 bg-app-banner-bar px-4 py-2 text-[10.5px] font-medium text-app-banner-muted md:px-9 md:text-[11px]">
+        <div className="relative border-t border-app-banner-foreground/10 bg-app-banner-bar/80 px-4 py-2 text-[10.5px] font-medium text-app-banner-muted md:px-9 md:text-[11px]">
           <div className="flex items-center justify-between gap-2">
             <span className="truncate md:hidden">Android &amp; Desktop · Up to 4K HD</span>
             <span className="hidden truncate md:inline">Official MOVIE MAX App · Android &amp; Desktop (Up to 4K HD)</span>

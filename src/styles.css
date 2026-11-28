@@ -775,14 +775,17 @@
 .tv-promo-timer { animation: wa-exit-bar 9000ms linear forwards; }
 @media (prefers-reduced-motion: reduce) { .tv-promo-timer { animation: none; } }
 
-/* Home page App Download floating billboard (5s auto-timeout, crisp dark, zero blur). */
+/* Full-bleed cinema artwork behind the download billboard (15s auto-timeout). */
 .app-banner-surface {
   background-color: var(--app-banner);
-  background-image:
-    linear-gradient(125deg, color-mix(in oklab, var(--app-banner-cyan) 7%, transparent) 0%, transparent 42%),
-    linear-gradient(to right, color-mix(in oklab, var(--app-banner-foreground) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--app-banner-foreground) 4%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+.app-banner-background-shade {
+  background-image: linear-gradient(90deg, color-mix(in oklab, var(--app-banner) 90%, transparent), color-mix(in oklab, var(--app-banner) 55%, transparent) 48%, color-mix(in oklab, var(--app-banner) 12%, transparent));
+}
+@media (max-width: 767px) {
+  .app-banner-background-shade {
+    background-image: linear-gradient(180deg, color-mix(in oklab, var(--app-banner) 15%, transparent), color-mix(in oklab, var(--app-banner) 72%, transparent) 48%, color-mix(in oklab, var(--app-banner) 90%, transparent));
+  }
 }
 .app-banner-circle { background-image: var(--app-banner-circle); }
 .app-banner-cta { background-image: var(--app-banner-cta); }
