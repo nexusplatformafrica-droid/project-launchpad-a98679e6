@@ -22,10 +22,14 @@ export function databaseClient(privileged = false) {
 
 let stateCache: { at: number; states: { collection: string; completed: boolean }[] } | null = null;
 export async function databaseReady(collection: string) {
+  // Deployments without server database access keep using Firebase instead of failing uploads.
+  if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) return false;
   if (!stateCache || Date.now() - stateCache.at > 10000) {
-    const { data, error } = await databaseClient(true).from("database_migrations").select("collection,completed").limit(10);
-    if (error) throw new Error("Could not check database migration status.");
-    stateCache = { at: Date.now(), states: data ?? [] };
+    try {
+      const { data, error } = await databaseClient(true).from("database_migrations").select("collection,completed").limit(10);
+      if (error) return false;
+      stateCache = { at: Date.now(), states: data ?? [] };
+    } catch { return false; }
   }
   return canCutOver(stateCache.states, collection);
 }
