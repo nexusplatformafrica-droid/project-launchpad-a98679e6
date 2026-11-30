@@ -26,6 +26,8 @@ export type LuoTitle = {
   published: boolean;
   /** Admin-marked as "Latest" — shown first in Latest rails. */
   latest: boolean;
+  /** Admin-marked for the mixed Trending rail on the home page. */
+  trending: boolean;
   created_at: string;
 };
 

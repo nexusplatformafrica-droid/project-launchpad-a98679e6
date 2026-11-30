@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { MediaCard } from "./MediaCard";
-import type { CatalogItem } from "@/lib/moviebox";
+import type { HomeRailItem } from "@/lib/home-trending";
 
 export function Rail({
   title,
@@ -10,7 +10,7 @@ export function Rail({
   priority = false,
 }: {
   title?: string;
-  items: CatalogItem[];
+  items: HomeRailItem[];
   ranked?: boolean;
   priority?: boolean;
 }) {

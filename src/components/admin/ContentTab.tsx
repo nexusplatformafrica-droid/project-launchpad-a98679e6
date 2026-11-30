@@ -36,6 +36,7 @@ const emptyForm = {
   year: "",
   published: true,
   latest: false,
+  trending: false,
 };
 type Form = typeof emptyForm;
 

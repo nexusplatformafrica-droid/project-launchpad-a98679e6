@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { vjInfo } from "@/lib/vj";
-import { listLatestTitles, LANG_LABEL, type LuoLanguage } from "@/lib/luo";
+import { listHomeTitles, LANG_LABEL, type LuoLanguage } from "@/lib/luo";
 import { loadLatestPicks } from "@/lib/latest";
 
 const ROUTE = { luo: "/luo/$id", luganda: "/luganda/$id", teso: "/teso/$id" } as const;
