@@ -1,6 +1,6 @@
 # Tasks
 
-- [x] Generate cinematic artwork that fills the app download banner behind its existing portrait, preserving the 15-second timeout.
+- [x] App download banner restyled to match the MOVIE MAX TV banner (blue + curved circle), 15s timeout kept.
 
 - [x] Explain where to obtain a Firebase export, including any billing requirement.
 

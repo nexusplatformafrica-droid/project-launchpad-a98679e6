@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download, Monitor, Smartphone, WifiOff, X } from "lucide-react";
 import movieMaxLogo from "@/assets/moviemax-logo.png";
 import crowdCutout from "@/assets/app-banner-crowd.webp";
-import cinemaBackground from "@/assets/app-banner-cinema.jpg";
 import { TOUR_STATE_EVENT } from "@/components/luo/DownloadTour";
 import { WHATSAPP_PROMPT_CLOSED_EVENT } from "@/components/youku/WhatsAppPrompt";
 import { isNativeApp } from "@/lib/native-app";
@@ -93,14 +92,6 @@ export function AppDownloadBanner() {
           leaving ? "scale-95 opacity-0" : "animate-enter"
         }`}
       >
-        <img
-          src={cinemaBackground}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute inset-0 size-full object-cover object-center"
-        />
-        <div aria-hidden className="app-banner-background-shade pointer-events-none absolute inset-0" />
         {/* Mobile top header row: brand lockup on left, 15s countdown + close on right */}
         <div className="relative z-30 flex items-center justify-between px-4 pt-3.5 md:hidden">
           <div className="flex items-center gap-2">
@@ -187,7 +178,7 @@ export function AppDownloadBanner() {
               <Link
                 to="/app"
                 onClick={close}
-                className="app-banner-cta inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl px-6 text-sm font-black tracking-wide text-primary-foreground uppercase shadow-lg transition hover:brightness-110 md:h-12 md:w-auto"
+                className="app-banner-cta inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl px-6 text-sm font-black tracking-wide text-tvpromo-accent-foreground uppercase shadow-lg transition hover:brightness-110 md:h-12 md:w-auto"
               >
                 <Download className="size-4 stroke-[2.5]" />
                 Download App
@@ -199,8 +190,9 @@ export function AppDownloadBanner() {
             </div>
           </div>
 
-          {/* Foreground group portrait over the full-banner cinema artwork. */}
+          {/* Foreground group portrait over a curved brand circle, matching the MOVIE MAX TV banner. */}
           <div className="relative order-1 flex h-[205px] items-end justify-center overflow-hidden border-b border-app-banner-foreground/10 pt-1 md:order-2 md:col-span-6 md:h-auto md:min-h-[445px] md:justify-end md:border-b-0 md:pt-0">
+            <div aria-hidden className="app-banner-circle pointer-events-none absolute -bottom-24 left-1/2 aspect-square h-[300px] -translate-x-1/2 rounded-full opacity-90 md:top-1/2 md:bottom-auto md:left-auto md:-right-16 md:h-[520px] md:translate-x-0 md:-translate-y-1/2" />
             {/* Commercial studio group portrait featuring all 7 people from the campaign references */}
             <img
               src={crowdCutout}
